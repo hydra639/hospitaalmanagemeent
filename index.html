@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Management System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            text-align: center;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            width: 300px;
+            margin: 100px auto;
+            border-radius: 10px;
+        }
+        input, select {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Hospital Login</h2>
+
+    <select id="role">
+        <option value="admin">Admin</option>
+        <option value="user">General User</option>
+    </select>
+
+    <input type="text" id="username" placeholder="Enter Username">
+    <input type="password" id="password" placeholder="Enter Password">
+
+    <button onclick="login()">Login</button>
+<a href="client.html">patent login</a>
+    <p id="msg"></p>
+</div>
+
+<script>
+function login() {
+    let role = document.getElementById("role").value;
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+
+    let admins = ["nivash", "prasanth", "dj", "mk"];
+
+    if (role === "admin") {
+        if (admins.includes(username) && password === "777") {
+            window.location.href = "admin.html";
+        } else {
+            document.getElementById("msg").innerText = "Invalid Admin Login";
+        }
+    } else {
+        if (username !== "" && password !== "") {
+            window.location.href = "user.html";
+        } else {
+            document.getElementById("msg").innerText = "Enter valid user details";
+        }
+    }
+}
+</script>
+
+</body>
+</html>

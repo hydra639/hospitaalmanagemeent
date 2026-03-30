@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Patient</title>
+</head>
+<body>
+
+<h2>Add Patient</h2>
+
+<input id="id" placeholder="ID"><br><br>
+<input id="name" placeholder="Name"><br><br>
+<input id="age" placeholder="Age"><br><br>
+<input id="disease" placeholder="Disease"><br><br>
+
+<button onclick="addPatient()">Add</button>
+
+<script>
+function addPatient() {
+    let patient = {
+        id: document.getElementById("id").value,
+        name: document.getElementById("name").value,
+        age: document.getElementById("age").value,
+        disease: document.getElementById("disease").value
+    };
+
+    let patients = JSON.parse(localStorage.getItem("patients")) || [];
+    patients.push(patient);
+    localStorage.setItem("patients", JSON.stringify(patients));
+
+    alert("Patient Added!");
+}
+</script>
+
+</body>
+</html>

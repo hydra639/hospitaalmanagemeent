@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Patients</title>
+</head>
+<body>
+
+<h2>🔐 Enter Password to View Patients</h2>
+
+<input type="password" id="pass" placeholder="Enter Password">
+<button onclick="checkPassword()">Enter</button>
+
+<div id="content" style="display:none;">
+    <h2>Patient List</h2>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Disease</th>
+            </tr>
+        </thead>
+        <tbody id="data"></tbody>
+    </table>
+</div>
+
+<script>
+function checkPassword() {
+    let correctPass = "ronaldo"; // same admin password
+    let userPass = document.getElementById("pass").value;
+
+    if (userPass === correctPass) {
+        document.getElementById("content").style.display = "block";
+        loadPatients();
+    } else {
+        alert("❌ Wrong Password!");
+    }
+}
+
+function loadPatients() {
+    let patients = JSON.parse(localStorage.getItem("patients")) || [];
+    let table = document.getElementById("data");
+
+    table.innerHTML = ""; // clear before loading
+
+    patients.forEach(p => {
+        let row = `<tr>
+            <td>${p.id}</td>
+            <td>${p.name}</td>
+            <td>${p.age}</td>
+            <td>${p.disease}</td>
+        </tr>`;
+        table.innerHTML += row;
+    });
+}
+</script>
+
+</body>
+</html>

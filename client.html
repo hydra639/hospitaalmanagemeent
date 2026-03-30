@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Client Page</title>
+</head>
+<body>
+
+<h1>🏥 Welcome to Our Hospital</h1>
+
+<!-- AVAILABLE BEDS -->
+<h2>🛏️ Available Beds</h2>
+<p id="beds"></p>
+
+<hr>
+
+<!-- BLOOD BANK -->
+<h2>🩸 Blood Bank</h2>
+<ul id="bloodList"></ul>
+
+<hr>
+
+<!-- APPOINTMENT BOOKING -->
+<h2>🧑‍⚕️ Book Doctor Appointment</h2>
+
+<input id="name" placeholder="Your Name"><br><br>
+<input id="doctor" placeholder="Doctor Name"><br><br>
+<input type="date" id="date"><br><br>
+
+<button onclick="bookAppointment()">Book Appointment</button>
+
+<h3>📋 Your Appointments</h3>
+<ul id="appointments"></ul>
+
+<script>
+
+// 🔐 OPTIONAL: allow only logged users
+// if (!localStorage.getItem("role")) {
+//     window.location = "index.html";
+// }
+
+// 🛏️ SHOW AVAILABLE BEDS (same as rooms)
+let beds = localStorage.getItem("rooms") || 0;
+document.getElementById("beds").innerText = "Available Beds: " + beds;
+
+
+// 🩸 SHOW BLOOD BANK
+let bloodData = JSON.parse(localStorage.getItem("blood")) || [];
+let bloodList = document.getElementById("bloodList");
+
+bloodData.forEach(b => {
+    let item = `<li>${b.group} - ${b.units} units</li>`;
+    bloodList.innerHTML += item;
+});
+
+
+// 📅 BOOK APPOINTMENT
+function bookAppointment() {
+    let name = document.getElementById("name").value;
+    let doctor = document.getElementById("doctor").value;
+    let date = document.getElementById("date").value;
+
+    let appointments = JSON.parse(localStorage.getItem("appointments")) || [];
+
+    let newApp = { name, doctor, date };
+    appointments.push(newApp);
+
+    localStorage.setItem("appointments", JSON.stringify(appointments));
+
+    alert("✅ Appointment Booked!");
+    showAppointments();
+}
+
+
+// 📋 SHOW APPOINTMENTS
+function showAppointments() {
+    let appointments = JSON.parse(localStorage.getItem("appointments")) || [];
+    let list = document.getElementById("appointments");
+
+    list.innerHTML = "";
+
+    appointments.forEach(a => {
+        let item = `<li>${a.name} → Dr.${a.doctor} on ${a.date}</li>`;
+        list.innerHTML += item;
+    });
+}
+
+showAppointments();
+
+</script>
+
+</body>
+</html>
